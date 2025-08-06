@@ -1,0 +1,67 @@
+<?php
+$to = "recipient@example.com"; // Replace with recipient email
+$subject = "Test Email from PHP";
+$message = "This is a test email sent using PHP mail() function.";
+$headers = "From: sender@example.com"; // Replace with your sender email
+
+if(mail($to, $subject, $message, $headers)) {
+    echo "Email sent successfully to $to";
+} else {
+    echo "Failed to send email.";
+}
+?>
+
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+require 'PHPMailer/src/PHPMailer.php';
+require 'PHPMailer/src/Exception.php';
+require 'PHPMailer/src/SMTP.php';
+
+$mail = new PHPMailer(true);
+
+try {
+    // Server settings
+    $mail->isSMTP();
+    $mail->Host = 'smtp.gmail.com'; 
+    $mail->SMTPAuth = true;
+    $mail->Username = 'your_email@gmail.com'; 
+    $mail->Password = 'your_app_password'; // Use App Password if 2FA is on
+    $mail->SMTPSecure = 'tls'; 
+    $mail->Port = 587;
+
+    // Recipients
+    $mail->setFrom('your_email@gmail.com', 'Your Name');
+    $mail->addAddress('recipient@example.com');     
+
+    // Content
+    $mail->Subject = 'Hello from PHPMailer';
+    $mail->Body    = 'This is the body of the email.';
+
+    $mail->send();
+    echo 'Email sent successfully.';
+} catch (Exception $e) {
+    echo "Email could not be sent. Error: {$mail->ErrorInfo}";
+}
+
+
+
+
+Subject: 🔐 Action Required: Unusual Login Attempt Detected
+
+From: security-alerts@secure-update.com
+To: paypalsecurity@.com
+Date: [06/08/2025]
+
+Hello,
+
+We've detected an unusual login attempt on your account from a new device located in Russia.
+
+To protect your account, we’ve temporarily locked access. Please verify your identity by following the secure link below:
+
+👉 Verify Your Account Now
+
+If you do not verify within 24 hours, your account may be permanently suspended.
+
+Thank you for your prompt attention.
